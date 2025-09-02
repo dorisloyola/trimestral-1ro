@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicios de Matemáticas</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f9;
+            color: #333;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .header select {
+            padding: 8px;
+            font-size: 16px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .theme-section {
+            margin-bottom: 30px;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 20px;
+        }
+
+        .theme-section:last-child {
+            border-bottom: none;
+        }
+
+        .theme-title {
+            font-size: 24px;
+            color: #0056b3;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .exercise-list {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .exercise-item {
+            background-color: #e9ecef;
+            border-left: 5px solid #007bff;
+            margin-bottom: 10px;
+            padding: 15px;
+            border-radius: 5px;
+            transition: transform 0.2s;
+        }
+
+        .exercise-item:hover {
+            transform: translateX(5px);
+        }
+
+        .exercise-item img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 10px auto;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>Ejercicios de Matemáticas</h1>
+        <label for="user-select">Selecciona tu grupo:</label>
+        <select id="user-select">
+            <option value="none">-- Seleccionar --</option>
+            <option value="grupo1">Grupo 1</option>
+            <option value="grupo2">Grupo 2</option>
+            <option value="grupo3">Grupo 3</option>
+            <option value="grupo4">Grupo 4</option>
+            <option value="grupo5">Grupo 5</option>
+            <option value="admin">Administrador</option>
+        </select>
+    </div>
+
+    <div class="container" id="exercises-container" style="display: none;">
+        </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const userSelect = document.getElementById('user-select');
+            const exercisesContainer = document.getElementById('exercises-container');
+
+            const themes = [
+                'Operatoria en Q',
+                'Potencias',
+                'Expresiones Algebraicas',
+                'Multiplicación de Polinomios',
+                'Productos Notables',
+                'Factorización',
+                'Áreas y Perímetros',
+                'Sistemas de Ecuaciones',
+                'Ángulos en la Circunferencia'
+            ];
+
+            const exercisesDB = {
+                'Operatoria en Q': [
+                    'Calcular el valor de la siguiente expresión: $$\\frac{1}{2} + \\frac{3}{4} - \\frac{1}{8}$$',
+                    'Resolver: $$\\left( \\frac{2}{3} \\div \\frac{4}{9} \\right) \\times \\frac{1}{2}$$',
+                    'Una torta se divide en 6 porciones iguales. Si me como 2 y mi hermana 1, ¿qué fracción de la torta queda?',
+                    'Calcular el valor de: $$0.25 + \\frac{1}{5} - \\frac{3}{10}$$',
+                    'Si un terreno de 1200 m² se divide en 3/4 para cultivo y el resto para una casa, ¿cuántos m² son para la casa?',
+                    'Resolver la expresión: $$-\\frac{5}{6} + \\left( \\frac{1}{3} - \\frac{1}{4} \\right)$$',
+                    'Calcular el valor de: $$(-2) \\times \\left( \\frac{1}{3} + 0.5 \\right)$$',
+                    '¿Cuál es el resultado de $$\\frac{2}{3} + 0.6$$?',
+                    'Si tengo $2000 y gasto 1/4 en dulces y 1/5 en una bebida, ¿cuánto dinero me queda?',
+                    'Resolver: $$\\frac{7}{2} \\div \\left( \\frac{3}{4} - \\frac{1}{8} \\right)$$',
+                    'Un libro tiene 240 páginas. Si he leído 3/8 del libro, ¿cuántas páginas me faltan por leer?',
+                    'Calcular: $$1.5 - \\frac{1}{2} + 0.25$$',
+                    'Simplificar la expresión: $$\\frac{3}{5} \\times \\frac{10}{9} \\div \\frac{2}{3}$$',
+                    'Si el precio de un artículo es de $800 y se aplica un descuento de 1/5, ¿cuánto se paga por él?',
+                    'Resolver: $$2 + \\left( \\frac{1}{4} \\right)^{-1} - 3^2$$'
+                ],
+                'Potencias': [
+                    'Calcular el valor de la siguiente potencia: $$\\left( \\frac{3}{4} \\right)^3$$',
+                    'Resolver la siguiente operación combinada: $$\\left( \\frac{1}{2} \\right)^2 \\times 8 - 3$$',
+                    '¿Cuál es el resultado de $$\\left( -\\frac{2}{5} \\right)^2$$?',
+                    'Simplificar la expresión: $$\\left( \\frac{1}{3} \\right)^{-2} \\div 3^2$$',
+                    'Calcular el valor de $$\\left( \\frac{5}{2} \\right)^0 + \\left( \\frac{1}{2} \\right)^{-1}$$',
+                    'Resolver la potencia y su signo: $$\\left( -\\frac{1}{4} \\right)^3$$',
+                    'Simplificar: $$\\left( \\frac{2}{3} \\right)^2 \\times \\left( \\frac{2}{3} \\right)^3$$',
+                    'Calcular el valor de $$100 \\times (0.1)^2$$',
+                    'Si el lado de un cuadrado es $$\\frac{3}{2}$$ metros, ¿cuál es su área?',
+                    'Resolver: $$\\left(\\left( \\frac{1}{2} \\right)^{-1} + \\left( \\frac{1}{4} \\right)^{-1}\\right)^2$$',
+                    'Determinar el valor de la expresión: $$\\left( \\frac{2}{5} \\right)^{-2}$$',
+                    'Calcular: $$\\left( -\\frac{1}{2} \\right)^4$$',
+                    'Resolver: $$16 \\times \\left( \\frac{1}{2} \\right)^4 + \\left( \\frac{1}{3} \\right)^2$$',
+                    'Simplificar la expresión: $$\\left( \\frac{5}{3} \\right)^2 \\div \\left( \\frac{5}{3} \\right)^0$$',
+                    'Si el volumen de un cubo es $$\\frac{1}{8}$$ cm³, ¿cuál es la medida de su arista?'
+                ],
+                'Expresiones Algebraicas': [
+                    'Reducir términos semejantes: $$4x^2 - 3x + 5 - 2x^2 + 7x - 1$$',
+                    'Valorizar la expresión $$3a^2 - 2ab$$ si $$a = -2$$ y $$b = 3$$',
+                    'Reducir: $$5(x+2) - 3(x-1)$$',
+                    'Valorizar la expresión $$\\frac{x^2 - y^2}{x + y}$$ si $$x = 5$$ y $$y = -3$$',
+                    'Simplificar: $$a - [2b - (3a - b)]$$',
+                    'Reducir términos semejantes: $$2x^2y - 5xy^2 + 8x^2y + xy^2$$',
+                    'Valorizar la expresión $$(a+b)^2$$ si $$a=4$$ y $$b=-1$$',
+                    'Reducir: $$3xy - (2xy - 4z) + 2z$$',
+                    'Si $$x = 3$$, ¿cuál es el valor de $$x^2 - 5x + 6$$?',
+                    'Simplificar la expresión: $$\\frac{1}{2}a + \\frac{1}{3}b - \\frac{1}{4}a + \\frac{1}{6}b$$',
+                    'Valorizar la expresión $$(x+y)(x-y)$$ si $$x=2$$ y $$y=5$$',
+                    'Reducir: $$(x+y)^2 - (x^2 + y^2)$$',
+                    'Valorizar la expresión $$x^3 - x^2 + 2x - 1$$ si $$x = -1$$',
+                    'Simplificar: $$2(a-b) - 3(a+b) + a-b$$',
+                    'Si el largo de un rectángulo es $$x+5$$ y el ancho es $$x$$, ¿cuál es la expresión para su perímetro?'
+                ],
+                'Multiplicación de Polinomios': [
+                    'Multiplicar el monomio por el polinomio: $$3x(2x^2 - 4x + 5)$$',
+                    'Multiplicar los polinomios: $$(x+3)(x-5)$$',
+                    'Desarrollar la expresión: $$(2x+1)(x^2-3x+4)$$',
+                    'Multiplicar: $$(a-b)(a^2+ab+b^2)$$',
+                    'Multiplicar los polinomios: $$(x^2 - 4)(x^2 + 4)$$',
+                    'Resolver la multiplicación: $$2ab(a^2 - 3b)$$',
+                    'Multiplicar: $$(x+2y)(3x-y)$$',
+                    'Desarrollar: $$(x-1)(x^2 + x + 1)$$',
+                    'Multiplicar: $$(a+1)(a-1)(a^2+1)$$',
+                    'Resolver: $$(x+y)(x-y)(x^2+y^2)$$',
+                    'Desarrollar la expresión: $$(2x-3)(x+4)$$',
+                    'Multiplicar: $$\\frac{1}{2}x^2(4x^3-6x+8)$$',
+                    'Resolver: $$(a+2)(a-3)(a-1)$$',
+                    'Multiplicar: $$(x^2+2x-1)(x-2)$$',
+                    'Si el lado de un cuadrado es $$x+4$$, ¿cuál es la expresión de su área?'
+                ],
+                'Productos Notables': [
+                    'Desarrollar el cuadrado de binomio: $$(x+5)^2$$',
+                    'Desarrollar la suma por su diferencia: $$(x-3)(x+3)$$',
+                    'Desarrollar el producto de binomio con un término común: $$(x+2)(x+7)$$',
+                    'Desarrollar: $$(2a-3)^2$$',
+                    'Resolver: $$(4x+5y)(4x-5y)$$',
+                    'Desarrollar: $$(x-4)(x+1)$$',
+                    '¿Cuál es el resultado de $$(y - \\frac{1}{2})^2$$?',
+                    'Resolver: $$(x^2+4)(x^2-4)$$',
+                    'Desarrollar: $$(3a+1)(3a-5)$$',
+                    'Resolver: $$(x-6)^2$$',
+                    'Si el lado de un cuadrado es $$x+2$$, ¿cuál es su área?',
+                    'Multiplicar: $$(x+y)(x-y)$$',
+                    'Desarrollar: $$(2x+5)(2x-3)$$',
+                    'Desarrollar el cuadrado de binomio: $$(x-10)^2$$',
+                    'Desarrollar la suma por su diferencia: $$(a-2b)(a+2b)$$',
+                ],
+                'Factorización': [
+                    'Factorizar la expresión: $$3x^2 - 6x$$',
+                    'Factorizar el trinomio: $$x^2 + 5x + 6$$',
+                    'Factorizar la diferencia de cuadrados: $$a^2 - 9$$',
+                    'Factorizar por factor común: $$4a^2b^3 + 8a^3b^2$$',
+                    'Factorizar el trinomio: $$x^2 - 7x + 12$$',
+                    'Factorizar la diferencia de cuadrados: $$25x^2 - 16y^2$$',
+                    'Factorizar: $$x^2 - 6x + 9$$',
+                    'Factorizar: $$2ax + 2ay + bx + by$$',
+                    'Factorizar: $$x^2 + 2x - 8$$',
+                    'Factorizar por agrupación: $$ac - ad + bc - bd$$',
+                    'Factorizar la expresión: $$4x^3y^2 - 12x^2y^3 + 8x^2y^2$$',
+                    'Factorizar: $$x^2 - 11x + 30$$',
+                    'Factorizar: $$1 - y^2$$',
+                    'Factorizar por factor común: $$x^2y - xy^2$$',
+                    'Factorizar: $$x^2 - 25$$'
+                ],
+                'Áreas y Perímetros': [
+                    'Calcular el área y perímetro de un sector circular con radio de 6 cm y un ángulo de 60°. $$ \\text{Area} = \\frac{1}{2} r^2 \\theta, \\quad \\text{Perimetro} = r\\theta + 2r $$',
+                    'Un sector circular tiene un radio de 8 m y un ángulo de 90°. ¿Cuál es su área? $$ \\text{Area} = \\frac{1}{4} \\pi r^2 $$',
+                    'Encuentra el área de un segmento circular con radio de 10 cm y un ángulo de 120°. $$ \\text{Area} = \\frac{1}{2} r^2 (\\theta - \\sin\\theta) $$',
+                    'Determina el perímetro de un trapecio circular con radios de 5 y 8 cm, y un ángulo de 45°. $$ \\text{Perimetro} = \\theta(R+r) + 2(R-r) $$',
+                    'Un sector circular de radio 4 cm tiene un área de $$2\\pi$$ cm². ¿Cuál es su ángulo central? $$ \\text{Area} = \\frac{\\theta}{360^\\circ} \\pi r^2 $$',
+                    'Calcula el área de un anillo circular formado por dos círculos concéntricos con radios de 5 cm y 3 cm. $$ \\text{Area} = \\pi(R^2 - r^2) $$',
+                    'El área de un sector circular es de $$12\\pi$$ m² y su radio es de 6 m. ¿Cuál es su ángulo en grados? $$ \\text{Area} = \\frac{\\theta}{360^\\circ} \\pi r^2 $$',
+                    'Encuentra el perímetro de un sector circular con radio de 7 pulgadas y un ángulo de 180°. $$ \\text{Perimetro} = \\pi r + 2r $$',
+                    'Calcula el área de un segmento circular con radio de 20 mm y un ángulo de 60°. $$ \\text{Area} = \\frac{1}{2} r^2 (\\frac{\\pi}{3} - \\frac{\\sqrt{3}}{2}) $$',
+                    'Un trapecio circular tiene un radio menor de 4 m, un radio mayor de 10 m y un ángulo de 90°. ¿Cuál es su área? $$ \\text{Area} = \\frac{\\theta}{360^\\circ} \\pi (R^2 - r^2) $$',
+                    'Si el área de un sector circular es de $$8\\pi$$ cm² y su ángulo es de 45°, ¿cuál es su radio? $$ \\text{Area} = \\frac{\\theta}{360^\\circ} \\pi r^2 $$',
+                    'Determina el perímetro de un anillo circular si sus radios son de 12 y 9 metros. $$ \\text{Perimetro} = 2\\pi R + 2\\pi r $$',
+                    'Un sector circular tiene un radio de 5 metros y un arco de longitud de $$2.5\\pi$$ metros. ¿Cuál es su ángulo central? $$ \\text{Longitud del arco} = r\\theta $$',
+                    'Calcula el área de un trapecio circular con radios de 6 y 9 cm, y un ángulo de 120°. $$ \\text{Area} = \\frac{1}{3} \\pi (R^2-r^2) $$',
+                    'Encuentra el área de un sector circular con radio de 15 cm y un ángulo de 72°. $$ \\text{Area} = \\frac{72}{360} \\pi (15)^2 $$'
+                ],
+                'Sistemas de Ecuaciones': [
+                    'Resuelve el siguiente sistema por sustitución: $$ \\begin{cases} 2x + y = 7 \\\\ 3x - 2y = 0 \\end{cases} $$',
+                    'Resuelve el sistema por reducción: $$ \\begin{cases} 4x - 3y = 1 \\\\ 2x + y = 3 \\end{cases} $$',
+                    'Resuelve el sistema por igualación: $$ \\begin{cases} x + 5y = 10 \\\\ 2x - y = 5 \\end{cases} $$',
+                    'Resuelve usando el método de Cramer: $$ \\begin{cases} x - 2y = -3 \\\\ 3x + y = 5 \\end{cases} $$',
+                    'Analiza gráficamente el sistema: $$ y = 2x + 1 \\quad \\text{y} \\quad y = -x + 4 $$',
+                    'Un hotel tiene habitaciones dobles y sencillas. En total hay 50 habitaciones y 87 camas. ¿Cuántas habitaciones de cada tipo hay? $$ \\begin{cases} x+y = 50 \\\\ 2x+y = 87 \\end{cases} $$',
+                    'Resuelve por sustitución: $$ \\begin{cases} x = 3y + 1 \\\\ 2x - 5y = 4 \\end{cases} $$',
+                    'Resuelve por reducción: $$ \\begin{cases} 3x + 2y = 8 \\\\ 5x - 3y = 7 \\end{cases} $$',
+                    'Resuelve por igualación: $$ \\begin{cases} 4x - y = 9 \\\\ x + 2y = 3 \\end{cases} $$',
+                    'Una granja tiene conejos y gallinas. Si hay 35 cabezas y 94 patas, ¿cuántos conejos y gallinas hay? $$ \\begin{cases} c+g=35 \\\\ 4c+2g=94 \\end{cases} $$',
+                    'Resuelve por el método de Cramer: $$ \\begin{cases} 2x + 3y = 13 \\\\ 4x - y = 5 \\end{cases} $$',
+                    'Resuelve por cualquier método: $$ \\begin{cases} x + y = 7 \\\\ x - y = 1 \\end{cases} $$',
+                    'Dos números suman 15 y su diferencia es 3. ¿Cuáles son los números? $$ \\begin{cases} x+y=15 \\\\ x-y=3 \\end{cases} $$',
+                    'Resuelve el siguiente sistema: $$ \\begin{cases} 5x - 2y = 1 \\\\ 3x + 4y = 15 \\end{cases} $$',
+                    'Una entrada de adulto cuesta $10 y una de niño $5. Si se vendieron 120 entradas por un total de $950, ¿cuántas entradas de cada tipo se vendieron? $$ \\begin{cases} a+n = 120 \\\\ 10a+5n=950 \\end{cases} $$'
+                ],
+                'Ángulos en la Circunferencia': [
+                    'Si un ángulo inscrito mide $$35^\\circ$$, ¿cuál es la medida del arco que abarca? $$ \\text{Angulo Inscrito} = \\frac{1}{2} \\text{Arco} $$',
+                    'Un ángulo central mide $$80^\\circ$$. ¿Cuál es la medida del ángulo inscrito que abarca el mismo arco? $$ \\text{Angulo Central} = \\text{Arco} $$',
+                    'Un ángulo semiinscrito mide $$45^\\circ$$. ¿Cuál es la medida del arco que subtiende? $$ \\text{Angulo Semi-Inscrito} = \\frac{1}{2} \\text{Arco} $$',
+                    'Dos cuerdas se cortan dentro de una circunferencia. Si los arcos que subtienden miden $$50^\\circ$$ y $$70^\\circ$$, ¿cuál es el valor del ángulo interior? $$ \\text{Angulo Interior} = \\frac{\\text{arco}_1 + \\text{arco}_2}{2} $$',
+                    'Un ángulo exterior a una circunferencia está formado por dos secantes. Si los arcos que abarca miden $$100^\\circ$$ y $$30^\\circ$$, ¿cuál es el valor del ángulo? $$ \\text{Angulo Exterior} = \\frac{\\text{arco}_1 - \\text{arco}_2}{2} $$',
+                    'Un ángulo inscrito abarca un arco de $$120^\\circ$$. ¿Cuánto mide el ángulo? $$ \\text{Angulo Inscrito} = \\frac{1}{2} \\text{Arco} $$',
+                    'Si el ángulo central es de $$150^\\circ$$, ¿cuánto mide el arco que abarca? $$ \\text{Angulo Central} = \\text{Arco} $$',
+                    'Un ángulo semiinscrito abarca un arco de $$90^\\circ$$. ¿Cuánto mide el ángulo? $$ \\text{Angulo Semi-Inscrito} = \\frac{1}{2} \\text{Arco} $$',
+                    'Dos cuerdas se cortan dentro de una circunferencia formando un ángulo de $$65^\\circ$$. Si un arco mide $$80^\\circ$$, ¿cuánto mide el otro arco? $$ 65^\\circ = \\frac{80^\\circ + x}{2} $$',
+                    'Un ángulo exterior está formado por una tangente y una secante. Si los arcos que abarca miden $$130^\\circ$$ y $$50^\\circ$$, ¿cuál es el valor del ángulo? $$ \\text{Angulo Exterior} = \\frac{130^\\circ - 50^\\circ}{2} $$',
+                    'Si un ángulo interior en una circunferencia mide $$40^\\circ$$ y un arco que lo forma mide $$25^\\circ$$, ¿cuánto mide el otro arco? $$ 40^\\circ = \\frac{25^\\circ + x}{2} $$',
+                    'En una circunferencia, un ángulo inscrito mide $$40^\\circ$$. Si el radio es de 5 cm, ¿cuál es la longitud del arco que subtiende? $$ \\text{Longitud} = \\frac{ \\text{Arco} }{360^\\circ} \\cdot 2\\pi r $$',
+                    'El ángulo central que abarca un arco de 1/3 de la circunferencia, ¿cuánto mide? $$ \\text{Angulo} = \\frac{1}{3} \\cdot 360^\\circ $$',
+                    'Si un ángulo exterior mide $$25^\\circ$$ y el arco mayor es de $$90^\\circ$$, ¿cuánto mide el arco menor? $$ 25^\\circ = \\frac{90^\\circ - x}{2} $$',
+                    'Determina la medida de un ángulo inscrito en una semicircunferencia. (Pista: el arco es de $$180^\\circ$$)'
+                ]
+            };
+
+            const userExercises = {};
+
+            // Función para generar y asignar ejercicios a los usuarios
+            function assignExercises() {
+                const users = ['grupo1', 'grupo2', 'grupo3', 'grupo4', 'grupo5'];
+                users.forEach(user => {
+                    userExercises[user] = {};
+                    themes.forEach(theme => {
+                        const shuffled = exercisesDB[theme].sort(() => 0.5 - Math.random());
+                        userExercises[user][theme] = shuffled.slice(0, 5);
+                    });
+                });
+            }
+
+            assignExercises();
+
+            // Función para renderizar el contenido de los ejercicios
+            function renderExercises(user) {
+                exercisesContainer.innerHTML = '';
+                
+                if (user === 'none') {
+                    exercisesContainer.style.display = 'none';
+                    return;
+                }
+
+                exercisesContainer.style.display = 'block';
+
+                themes.forEach(theme => {
+                    const themeSection = document.createElement('div');
+                    themeSection.classList.add('theme-section');
+                    
+                    const themeTitle = document.createElement('h2');
+                    themeTitle.classList.add('theme-title');
+                    themeTitle.textContent = theme;
+                    themeSection.appendChild(themeTitle);
+                    
+                    const exerciseList = document.createElement('ul');
+                    exerciseList.classList.add('exercise-list');
+
+                    let exercisesToShow = (user === 'admin') ? exercisesDB[theme] : userExercises[user][theme];
+
+                    exercisesToShow.forEach((exerciseText, index) => {
+                        const listItem = document.createElement('li');
+                        listItem.classList.add('exercise-item');
+                        listItem.innerHTML = `<p><strong>Ejercicio ${index + 1}:</strong> ${getLatexImage(exerciseText)}</p>`;
+                        exerciseList.appendChild(listItem);
+                    });
+
+                    themeSection.appendChild(exerciseList);
+                    exercisesContainer.appendChild(themeSection);
+                });
+            }
+
+            // Función para convertir LaTeX a imagen PNG usando CodeCogs
+            function getLatexImage(text) {
+                const parts = text.split('$$');
+                let result = '';
+
+                for (let i = 0; i < parts.length; i++) {
+                    if (i % 2 === 1) { // Esto es una fórmula de LaTeX
+                        const formula = parts[i].trim();
+                        const encodedFormula = encodeURIComponent(formula);
+                        const imageUrl = `https://latex.codecogs.com/png.image?%5Clarge%20%5Cdpi%7B150%7D%20${encodedFormula}`;
+                        result += `<img src="${imageUrl}" alt="Fórmula matemática" style="vertical-align: middle;">`;
+                    } else { // Esto es texto normal
+                        result += parts[i];
+                    }
+                }
+                return result;
+            }
+
+            // Escuchador de eventos para el menú desplegable
+            userSelect.addEventListener('change', (event) => {
+                renderExercises(event.target.value);
+            });
+        });
+    </script>
+</body>
+</html>
